@@ -1,0 +1,96 @@
+/* Estilo general */
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #050505, #2a2a2a);
+  color: #ffffff;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Contenedor principal */
+.contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+  animation: aparecer 1.2s ease-in-out;
+}
+
+/* Tarjetas */
+.card {
+  position: relative;
+  background: linear-gradient(145deg, #576e04, #b81c1c);
+  border-radius: 15px;
+  padding: 15px;
+  width: 200px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: aparecer 1s ease both;
+  overflow: hidden;
+}
+
+/* Imagen dentro de la tarjeta */
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+/* Efecto hover */
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(255, 0, 0, 0.5);
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+/* Efecto de borde brillante animado */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 15px;
+  background: linear-gradient(45deg, #40be20, #ff4d4d, #ff0000);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  filter: blur(6px);
+  animation: glow 2s linear infinite;
+}
+
+/* Al pasar el mouse, el borde brilla */
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Animación de aparición */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación del resplandor */
+@keyframes glow {
+  0% {
+    filter: blur(6px) brightness(1);
+  }
+  50% {
+    filter: blur(8px) brightness(1.4);
+  }
+  100% {
+    filter: blur(6px) brightness(1);
+  }
+}
